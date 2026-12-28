@@ -16,7 +16,7 @@
         }
 
         @keyframes parpadeo-notificacion-dark {
-            0%, 100% { background-color: var(--bg-secondary); }<option value="Pendiente" ${s.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+            0%, 100% { background-color: var(--bg-secondary); }
             50% { background-color: rgba(125, 207, 255, 0.15); }
         }
 
@@ -83,6 +83,8 @@
         }
         .icon-btn:hover { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
         .icon-btn.logout { background: var(--danger); border-color: var(--danger); color: white; }
+        .icon-btn.logout:hover { color: white; border-color: var(--danger); box-shadow: 0 0 12px rgba(247, 118, 142, 0.4); }
+        .icon-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .icon-btn svg { width: 16px; height: 16px; }
 
         .notification-bell { position: relative; }
@@ -141,6 +143,49 @@
         .table-container { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
 
+        /* ESTILOS PARA SELECCIÓN Y ELIMINACIÓN MÚLTIPLE */
+        .table-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .table-header-bar h2 {
+            margin-bottom: 0;
+        }
+        #bulk-delete-bar {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        #selected-count-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--danger);
+        }
+        th.checkbox-col, td.checkbox-col {
+            width: 40px;
+            text-align: center;
+            padding: 0.6rem 0.4rem;
+            cursor: default;
+        }
+        th.checkbox-col input[type="checkbox"],
+        td.checkbox-col input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-width: unset;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--danger);
+            vertical-align: middle;
+        }
+        [data-theme="dark"] tr.fila-seleccionada { background-color: rgba(247, 118, 142, 0.14); }
+        [data-theme="light"] tr.fila-seleccionada { background-color: rgba(220, 53, 69, 0.1); }
+
         th, td { padding: 0.8rem 0.6rem; font-size: 0.85rem; text-align: left; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
         th { font-size: 0.875rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; user-select: none; position: relative; }
         th .sort-indicator { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: 0.6; }
@@ -151,17 +196,17 @@
         tr.has-observation:hover { background-color: var(--bg-tertiary); }
         
         .notification-dot {
-			display: inline-block; width: 12px; height: 12px;
-			background-color: var(--danger); border-radius: 50%;
-			margin-left: 8px; vertical-align: middle;
-			animation: pulse 1.5s infinite; flex-shrink: 0;
-		}
+            display: inline-block; width: 12px; height: 12px;
+            background-color: var(--danger); border-radius: 50%;
+            margin-left: 8px; vertical-align: middle;
+            animation: pulse 1.5s infinite; flex-shrink: 0;
+        }
 
-		@keyframes pulse {
-			0% { box-shadow: 0 0 0 0 rgba(247, 118, 142, 0.7); }
-			70% { box-shadow: 0 0 0 10px rgba(247, 118, 142, 0); }
-			100% { box-shadow: 0 0 0 0 rgba(247, 118, 142, 0); }
-		}
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(247, 118, 142, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(247, 118, 142, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(247, 118, 142, 0); }
+        }
 
         td input, td select { padding: 0.4rem; font-size: 0.85rem; min-width: 90px; background-color: var(--bg-secondary); border: 1px solid var(--border-color); box-sizing: border-box; color: var(--text-primary); }
         tbody tr:hover td input, tbody tr:hover td select { background-color: var(--bg-tertiary); }
@@ -195,7 +240,7 @@
         td select.status-Pendiente, td select.status-Esperando-Repuestos { border-color: var(--pending); color: var(--pending); }
         td select.status-Confirmado { border-color: var(--accent); color: var(--accent); }
         td select.status-Ejecutado { border-color: var(--success); color: var(--success); }
-td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar var(--danger) / var(--pending) según prefieras */ color: #f7768e; }
+        td select.status-Servicio-incompleto { border-color: #f7768e; color: #f7768e; }
         td select.status-Otros { border-color: var(--text-secondary); color: var(--text-secondary); }
         td select.status-Repuesto-devuelto { border-color: var(--danger); color: var(--danger); }
         td select.status-Confirmar-con-cliente { border-color: #bb9af7; color: #bb9af7; }
@@ -288,6 +333,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             .filtros-container { grid-template-columns: 1fr; }
             th, td { padding: 0.6rem 0.4rem; font-size: 0.75rem; }
             td input, td select { padding: 0.3rem; font-size: 0.75rem; min-width: 70px; }
+            td.checkbox-col input[type="checkbox"] { min-width: unset; padding: 0; }
             .tecnico-display .tecnico-names { font-size: 0.75rem; min-height: 30px; }
             .btn-select-tecnicos { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
             .action-cell button { font-size: 0.7rem; padding: 0.2rem 0.4rem; }
@@ -390,17 +436,28 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             </div>
 
             <div class="card">
-                 <h2>Servicios Registrados</h2>
+                 <div class="table-header-bar">
+                     <h2>Servicios Registrados</h2>
+                     <div id="bulk-delete-bar">
+                         <span id="selected-count-text">0 seleccionados</span>
+                         <button id="btn-clear-selection" class="icon-btn" type="button">Desmarcar</button>
+                         <button id="btn-bulk-delete" class="icon-btn logout" type="button">Eliminar seleccionados</button>
+                     </div>
+                 </div>
                  <div class="table-container">
                     <table>
                         <thead>
                             <tr>
+                                <th class="checkbox-col">
+                                    <input type="checkbox" id="select-all-checkbox" title="Seleccionar todos en esta página">
+                                </th>
                                 <th data-sort="numRequerimiento">Nº Req.<span class="sort-indicator"></span></th>
                                 <th data-sort="numNV">Nº NV<span class="sort-indicator"></span></th>
                                 <th data-sort="cliente">Cliente<span class="sort-indicator"></span></th>
                                 <th data-sort="direccion">Dirección Completa<span class="sort-indicator"></span></th>
                                 <th data-sort="tipoServicio">Tipo Servicio<span class="sort-indicator"></span></th>
-                                <th data-sort="timestamp">Fecha Creación<span class="sort-indicator"></span></th> <th>Tiene Rep.</th>
+                                <th data-sort="timestamp">Fecha Creación<span class="sort-indicator"></span></th>
+                                <th>Tiene Rep.</th>
                                 <th>Rep. Desp.</th>
                                 <th>Fecha Asignada</th>
                                 <th>H. Traslado</th>
@@ -579,6 +636,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             vendedoresCache: [],
             filteredServices: [],
             notificacionesCache: [],
+            selectedIds: new Set(),
             sortConfig: { column: 'timestamp', order: 'desc' },
             pagination: { currentPage: 1, rowsPerPage: 20 },
             currentUser: null,
@@ -601,6 +659,11 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             passwordInput: document.getElementById('password'),
             errorMessage: document.getElementById('error-message'),
             tablaServiciosBody: document.getElementById('tabla-servicios'),
+            selectAllCheckbox: document.getElementById('select-all-checkbox'),
+            bulkDeleteBar: document.getElementById('bulk-delete-bar'),
+            selectedCountText: document.getElementById('selected-count-text'),
+            btnBulkDelete: document.getElementById('btn-bulk-delete'),
+            btnClearSelection: document.getElementById('btn-clear-selection'),
             filtroBusqueda: document.getElementById('filtro-busqueda'),
             filtroEstado: document.getElementById('filtro-estado'),
             filtroVendedor: document.getElementById('filtro-vendedor'),
@@ -696,7 +759,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
         const toggleIcon = document.querySelector('.toggle-icon');
 
         toggleBtn.addEventListener('click', () => {
-            const isHidden = filterWrapper.style.display === 'none';
+            const isHidden = filterWrapper.style.display === 'none' || filterWrapper.style.display === '';
             filterWrapper.style.display = isHidden ? 'block' : 'none';
             if(isHidden) toggleIcon.classList.add('rotated');
             else toggleIcon.classList.remove('rotated');
@@ -721,7 +784,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             }
         }
         
-	    const duplicarServicio = async (id) => { 
+        const duplicarServicio = async (id) => { 
             const servicioOriginal = state.serviciosCache.find(s => s.id === id);
             if (!servicioOriginal) return alert("No se encontró el servicio original para duplicar.");
             if (!confirm(`¿Quieres añadir un nuevo día de servicio para el Req. Nº ${servicioOriginal.numRequerimiento || 'N/A'}? \nSe creará una nueva entrada con la misma información base.`)) return;
@@ -760,6 +823,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
         const eliminarServicio = async (id) => {
             const originalServices = [...state.serviciosCache];
             state.serviciosCache = state.serviciosCache.filter(s => s.id !== id);
+            state.selectedIds.delete(id);
             applyFiltersAndRender();
             try {
                 await db.collection('servicios').doc(id).delete();
@@ -771,20 +835,82 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             }
         };
 
+        // --- ELIMINACIÓN MÚLTIPLE ---
+        function updateBulkSelectionUI() {
+            const count = state.selectedIds.size;
+            if (count > 0) {
+                ui.bulkDeleteBar.style.display = 'flex';
+                ui.selectedCountText.textContent = `${count} seleccionado${count === 1 ? '' : 's'}`;
+            } else {
+                ui.bulkDeleteBar.style.display = 'none';
+            }
+
+            const pageCheckboxes = Array.from(ui.tablaServiciosBody.querySelectorAll('.row-checkbox'));
+            if (pageCheckboxes.length === 0) {
+                ui.selectAllCheckbox.checked = false;
+                ui.selectAllCheckbox.indeterminate = false;
+                ui.selectAllCheckbox.disabled = true;
+            } else {
+                ui.selectAllCheckbox.disabled = false;
+                const checkedInPage = pageCheckboxes.filter(cb => cb.checked).length;
+                ui.selectAllCheckbox.checked = checkedInPage === pageCheckboxes.length;
+                ui.selectAllCheckbox.indeterminate = checkedInPage > 0 && checkedInPage < pageCheckboxes.length;
+            }
+        }
+
+        const eliminarServiciosSeleccionados = async () => {
+            const idsToDelete = Array.from(state.selectedIds);
+            if (idsToDelete.length === 0) return;
+
+            if (!confirm(`¿Seguro que quieres eliminar los ${idsToDelete.length} servicio(s) seleccionado(s)? Esta acción no se puede deshacer.`)) {
+                return;
+            }
+
+            ui.btnBulkDelete.disabled = true;
+            const originalText = ui.btnBulkDelete.textContent;
+            ui.btnBulkDelete.textContent = 'Eliminando...';
+
+            const originalServices = [...state.serviciosCache];
+            const idsSet = new Set(idsToDelete);
+            state.serviciosCache = state.serviciosCache.filter(s => !idsSet.has(s.id));
+            state.selectedIds.clear();
+            applyFiltersAndRender();
+
+            try {
+                // Firestore permite un máximo de 500 operaciones por batch
+                const chunkSize = 450;
+                for (let i = 0; i < idsToDelete.length; i += chunkSize) {
+                    const chunk = idsToDelete.slice(i, i + chunkSize);
+                    const batch = db.batch();
+                    chunk.forEach(id => {
+                        batch.delete(db.collection('servicios').doc(id));
+                    });
+                    await batch.commit();
+                }
+            } catch (error) {
+                console.error("Error al eliminar servicios seleccionados: ", error);
+                alert("Ocurrió un error al eliminar los servicios seleccionados.");
+                state.serviciosCache = originalServices;
+                applyFiltersAndRender();
+            } finally {
+                ui.btnBulkDelete.disabled = false;
+                ui.btnBulkDelete.textContent = originalText;
+                updateBulkSelectionUI();
+            }
+        };
+
         function formatTimestamp(timestamp) {
             if (!timestamp || typeof timestamp.toDate !== 'function') return 'N/A';
             return timestamp.toDate().toLocaleString('es-CL');
         }
         
         function styleStatusDropdown(selectElement, status) {
-    // Agrega 'status-Servicio-incompleto' a la lista de clases a remover
-    selectElement.classList.remove('status-Pendiente', 'status-Confirmado', 'status-Esperando-Repuestos', 'status-Otros', 'status-EJECUTADO', 'status-Confirmar-con-cliente', 'status-Repuesto-devuelto', 'status-Servicio-incompleto');
-    
-    if (status) {
-        const statusClass = `status-${status.replace(/\s+/g, '-')}`;
-        selectElement.classList.add(statusClass);
-    }
-}
+            selectElement.classList.remove('status-Pendiente', 'status-Confirmado', 'status-Esperando-Repuestos', 'status-Otros', 'status-EJECUTADO', 'status-Ejecutado', 'status-Confirmar-con-cliente', 'status-Repuesto-devuelto', 'status-Servicio-incompleto');
+            if (status) {
+                const statusClass = `status-${status.replace(/\s+/g, '-')}`;
+                selectElement.classList.add(statusClass);
+            }
+        }
 
         function displayCurrency(value) {
             if (value === undefined || value === null || value === '' || isNaN(value)) return 'N/A';
@@ -820,6 +946,7 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
                 listenToNotifications();
             } else {
                 state.currentUser = null;
+                state.selectedIds.clear();
                 ui.loginContainer.style.display = 'flex';
                 ui.mainContent.style.display = 'none';
                 if (unsubscribeServicios) unsubscribeServicios();
@@ -880,23 +1007,28 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
         });
 
         function iniciarListenerServicios() {
-    ui.tablaServiciosBody.innerHTML = `<tr><td colspan="14" style="text-align: center;">Cargando servicios...</td></tr>`;
-    unsubscribeServicios = db.collection('servicios')
-            .orderBy('timestamp', 'desc')
-            .onSnapshot(snapshot => {
-                state.serviciosCache = snapshot.docs.map(doc => {
-                    const data = doc.data();
-                    // Convertir el estado antiguo al formato nuevo automáticamente
-                    if (data.estado === 'EJECUTADO') data.estado = 'Ejecutado';
-                    return { id: doc.id, ...data };
+            ui.tablaServiciosBody.innerHTML = `<tr><td colspan="16" style="text-align: center;">Cargando servicios...</td></tr>`;
+            unsubscribeServicios = db.collection('servicios')
+                .orderBy('timestamp', 'desc')
+                .onSnapshot(snapshot => {
+                    state.serviciosCache = snapshot.docs.map(doc => {
+                        const data = doc.data();
+                        if (data.estado === 'EJECUTADO') data.estado = 'Ejecutado';
+                        return { id: doc.id, ...data };
+                    });
+                    // Limpiar de la selección cualquier ID que haya sido eliminado
+                    const existingIds = new Set(state.serviciosCache.map(s => s.id));
+                    state.selectedIds.forEach(id => {
+                        if (!existingIds.has(id)) state.selectedIds.delete(id);
+                    });
+
+                    populateVendedorFilter(); populateTipoServicioFilter(); populateEstadoFilter();
+                    applyFiltersAndRender();
+                }, error => {
+                    console.error("Error al escuchar servicios:", error);
+                    ui.tablaServiciosBody.innerHTML = `<tr><td colspan="16" style="text-align: center; color: var(--danger);">Error al cargar datos.</td></tr>`;
                 });
-                populateVendedorFilter(); populateTipoServicioFilter(); populateEstadoFilter();
-                applyFiltersAndRender();
-        }, error => {
-        console.error("Error al escuchar servicios:", error);
-        ui.tablaServiciosBody.innerHTML = `<tr><td colspan="14" style="text-align: center; color: var(--danger);">Error al cargar datos.</td></tr>`;
-    });
-}
+        }
 
         function populateVendedorFilter() {
             const vendedores = [...new Set(state.serviciosCache.map(s => s.vendedor).filter(Boolean))].sort();
@@ -960,6 +1092,12 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
                 return valA.toString().localeCompare(valB.toString(), 'es', { sensitivity: 'base' }) * order;
             });
             state.filteredServices = result;
+
+            const totalPages = Math.max(1, Math.ceil(state.filteredServices.length / state.pagination.rowsPerPage));
+            if (state.pagination.currentPage > totalPages) {
+                state.pagination.currentPage = totalPages;
+            }
+
             renderAll();
         }
 
@@ -970,7 +1108,8 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             ui.tablaServiciosBody.innerHTML = '';
             const servicesToRender = state.filteredServices;
             if (servicesToRender.length === 0) {
-                ui.tablaServiciosBody.innerHTML = `<tr><td colspan="14" style="text-align: center;">No hay servicios que mostrar.</td></tr>`;
+                ui.tablaServiciosBody.innerHTML = `<tr><td colspan="16" style="text-align: center;">No hay servicios que mostrar.</td></tr>`;
+                updateBulkSelectionUI();
                 return;
             }
             
@@ -986,25 +1125,30 @@ td select.status-Servicio-incompleto { border-color: #f7768e; /* O puedes usar v
             pageServices.forEach(s => {
                 const tr = document.createElement('tr');
                 tr.dataset.id = s.id;
+                const isSelected = state.selectedIds.has(s.id);
                 if (s.observacionesPlanificacion && s.observacionesPlanificacion.trim() !== '') tr.classList.add('has-observation');
                 if (s.notificacionPara === 'planificador') tr.classList.add('fila-notificacion');
+                if (isSelected) tr.classList.add('fila-seleccionada');
 
                 let reqContent = 'N/A';
-if (s.numRequerimiento) {
-    reqContent = `<a href="https://app.fixeat.cl/maquipan/services?tableSearch=${s.numRequerimiento}" target="_blank" class="req-link">${s.numRequerimiento}</a>`;
-}
+                if (s.numRequerimiento) {
+                    reqContent = `<a href="https://app.fixeat.cl/maquipan/services?tableSearch=${s.numRequerimiento}" target="_blank" class="req-link">${s.numRequerimiento}</a>`;
+                }
 
                 let direccionCompleta = s.direccion || '';
                 if (s.comuna) direccionCompleta += `, ${s.comuna}`;
                 if (s.region) direccionCompleta += `, ${s.region}`;
                 let direccionContent = 'N/A';
-                if (direccionCompleta.trim() !== ', ') {
+                if (direccionCompleta.trim() !== '' && direccionCompleta.trim() !== ', ') {
                      const encodedDireccion = encodeURIComponent(direccionCompleta);
                      direccionContent = `<a href="https://www.google.com/maps/search/?api=1&query=${encodedDireccion}" target="_blank" class="req-link">${direccionCompleta}</a>`;
                 }
 
                 const assignedTecnicos = s.tecnicos || [];
                 tr.innerHTML = `
+                    <td class="checkbox-col">
+                        <input type="checkbox" class="row-checkbox" data-id="${s.id}" ${isSelected ? 'checked' : ''} aria-label="Seleccionar registro">
+                    </td>
                     <td>${reqContent}${s.notificacionPara === 'planificador' ? `<span class="notification-dot" title="${s.notificacionMensaje || 'Nueva actualización'}"></span>` : ''}</td>
                     <td>${s.numNV || 'N/A'}</td>
                     <td class="cliente-cell">${s.cliente || 'N/A'}</td>
@@ -1024,17 +1168,17 @@ if (s.numRequerimiento) {
                         </div>
                     </td>
                     <td>
-    <select name="estado">
-        <option value="Pendiente" ${s.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
-        <option value="Llamar a cliente" ${s.estado === 'Llamar a cliente' ? 'selected' : ''}>Llamar a cliente</option>
-        <option value="Confirmado" ${s.estado === 'Confirmado' ? 'selected' : ''}>Confirmado</option>
-<option value="Ejecutado" ${s.estado === 'Ejecutado' ? 'selected' : ''}>Ejecutado</option>
-        <option value="Servicio incompleto" ${s.estado === 'Servicio incompleto' ? 'selected' : ''}>Servicio incompleto</option>
-        <option value="Esperando Repuestos" ${s.estado === 'Esperando Repuestos' ? 'selected' : ''}>Esperando Repuestos</option>
-        <option value="Repuesto devuelto" ${s.estado === 'Repuesto devuelto' ? 'selected' : ''}>Repuesto devuelto</option>
-        <option value="Otros" ${s.estado === 'Otros' ? 'selected' : ''}>Otros</option>
-    </select>
-</td>
+                        <select name="estado">
+                            <option value="Pendiente" ${s.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                            <option value="Llamar a cliente" ${s.estado === 'Llamar a cliente' ? 'selected' : ''}>Llamar a cliente</option>
+                            <option value="Confirmado" ${s.estado === 'Confirmado' ? 'selected' : ''}>Confirmado</option>
+                            <option value="Ejecutado" ${s.estado === 'Ejecutado' ? 'selected' : ''}>Ejecutado</option>
+                            <option value="Servicio incompleto" ${s.estado === 'Servicio incompleto' ? 'selected' : ''}>Servicio incompleto</option>
+                            <option value="Esperando Repuestos" ${s.estado === 'Esperando Repuestos' ? 'selected' : ''}>Esperando Repuestos</option>
+                            <option value="Repuesto devuelto" ${s.estado === 'Repuesto devuelto' ? 'selected' : ''}>Repuesto devuelto</option>
+                            <option value="Otros" ${s.estado === 'Otros' ? 'selected' : ''}>Otros</option>
+                        </select>
+                    </td>
                     <td><div class="action-cell">
                         <button class="btn-detail" data-id="${s.id}" title="Editar">Editar</button>
                         <button class="btn-add-day" data-id="${s.id}" style="background-color: var(--success); color: white;">+ Día</button>
@@ -1046,6 +1190,7 @@ if (s.numRequerimiento) {
                 styleStatusDropdown(statusSelect, s.estado);
             });
             ui.tablaServiciosBody.appendChild(fragmento);
+            updateBulkSelectionUI();
         }
 
         function renderPagination() {
@@ -1182,6 +1327,37 @@ if (s.numRequerimiento) {
                 applyFiltersAndRender();
             });
         });
+
+        // LISTENERS DE SELECCIÓN Y ELIMINACIÓN MÚLTIPLE
+        ui.selectAllCheckbox.addEventListener('change', (e) => {
+            const isChecked = e.target.checked;
+            const checkboxes = ui.tablaServiciosBody.querySelectorAll('.row-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = isChecked;
+                const id = cb.dataset.id;
+                const tr = cb.closest('tr');
+                if (isChecked) {
+                    state.selectedIds.add(id);
+                    if (tr) tr.classList.add('fila-seleccionada');
+                } else {
+                    state.selectedIds.delete(id);
+                    if (tr) tr.classList.remove('fila-seleccionada');
+                }
+            });
+            updateBulkSelectionUI();
+        });
+
+        ui.btnClearSelection.addEventListener('click', () => {
+            state.selectedIds.clear();
+            ui.tablaServiciosBody.querySelectorAll('.row-checkbox').forEach(cb => {
+                cb.checked = false;
+                const tr = cb.closest('tr');
+                if (tr) tr.classList.remove('fila-seleccionada');
+            });
+            updateBulkSelectionUI();
+        });
+
+        ui.btnBulkDelete.addEventListener('click', eliminarServiciosSeleccionados);
         
         ui.filtroEstado.addEventListener('change', () => { state.pagination.currentPage = 1; applyFiltersAndRender(); });
         ui.filtroVendedor.addEventListener('change', () => { state.pagination.currentPage = 1; applyFiltersAndRender(); });
@@ -1197,6 +1373,19 @@ if (s.numRequerimiento) {
 
         ui.tablaServiciosBody.addEventListener('change', async (e) => {
             const target = e.target;
+            if (target.classList.contains('row-checkbox')) {
+                const id = target.dataset.id;
+                const tr = target.closest('tr');
+                if (target.checked) {
+                    state.selectedIds.add(id);
+                    if (tr) tr.classList.add('fila-seleccionada');
+                } else {
+                    state.selectedIds.delete(id);
+                    if (tr) tr.classList.remove('fila-seleccionada');
+                }
+                updateBulkSelectionUI();
+                return;
+            }
             const validNames = ['estado', 'fechaAsignada', 'horaTraslado', 'horaInicio', 'horaTermino'];
             if (!validNames.includes(target.name)) return;
             const id = target.closest('tr').dataset.id;
